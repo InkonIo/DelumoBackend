@@ -12,7 +12,7 @@
 
 ## Стек
 
-**Backend:** Java 21, Spring Boot 4.1, PostgreSQL, Flyway, JWT, Spring Security
+**Backend:** Java 17, Spring Boot 4.1, PostgreSQL, Flyway, JWT, Spring Security
 **Mobile:** React Native + Expo, TypeScript *(в разработке)*
 
 ## Статус проекта
