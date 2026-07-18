@@ -77,7 +77,7 @@ public class PaymentInstanceGenerator {
                 .userId(rule.getUserId())
                 .name(rule.getName())
                 .amount(rule.getAmount())
-                .category(rule.getCategory())
+                .categoryId(rule.getCategoryId())
                 .dueDate(dueDate)
                 .status(PaymentStatus.PENDING)
                 .build();

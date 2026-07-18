@@ -2,6 +2,7 @@ package com.lumo.delumo.service;
 
 import com.lumo.delumo.dto.AuthDtos.*;
 import com.lumo.delumo.entity.*;
+import com.lumo.delumo.repository.SubscriptionRepository;
 import com.lumo.delumo.repository.UserRepository;
 import com.lumo.delumo.repository.VerificationCodeRepository;
 import lombok.RequiredArgsConstructor;
@@ -21,6 +22,8 @@ public class AuthService {
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
     private final EmailService emailService;
+    private final SubscriptionRepository subscriptionRepository;
+    private final SettingsService settingsService;
 
     public AuthResponse register(RegisterRequest request) {
         if (userRepository.existsByEmail(request.email())) {
@@ -35,6 +38,17 @@ public class AuthService {
                 .build();
 
         userRepository.save(user);
+
+        int trialDays = settingsService.getDefaultTrialDays();
+
+        Subscription subscription = Subscription.builder()
+                .userId(user.getId())
+                .status(SubscriptionStatus.TRIAL)
+                .trialEndsAt(Instant.now().plus(trialDays, ChronoUnit.DAYS))
+                .build();
+
+        subscriptionRepository.save(subscription);
+
         return buildTokens(user);
     }
 

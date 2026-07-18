@@ -30,8 +30,8 @@ public class PaymentInstance {
 
     private BigDecimal amount;
 
-    @Enumerated(EnumType.STRING)
-    private PaymentCategory category;
+    @Column(name = "category_id")
+    private UUID categoryId;
 
     @Column(name = "due_date")
     private LocalDate dueDate;

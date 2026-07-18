@@ -36,7 +36,7 @@ public class PaymentService {
                 .userId(currentUserId())
                 .name(request.name())
                 .amount(request.amount())
-                .category(request.category())
+                .categoryId(request.categoryId())
                 .repeatType(request.repeatType())
                 .repeatDay(request.repeatDay())
                 .startDate(request.startDate())

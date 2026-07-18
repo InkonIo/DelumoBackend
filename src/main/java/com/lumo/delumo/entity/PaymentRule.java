@@ -27,8 +27,8 @@ public class PaymentRule {
 
     private BigDecimal amount;
 
-    @Enumerated(EnumType.STRING)
-    private PaymentCategory category;
+    @Column(name = "category_id")
+    private UUID categoryId;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "repeat_type")
