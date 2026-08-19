@@ -25,25 +25,29 @@ public class JwtService {
         this.refreshExpirationMs = refreshExpirationMs;
     }
 
-    public String generateAccessToken(String email, String role) {
-        return buildToken(email, role, accessExpirationMs);
-    }
-
-    public String generateRefreshToken(String email, String role) {
-        return buildToken(email, role, refreshExpirationMs);
-    }
-
-    private String buildToken(String email, String role, long expirationMs) {
+    private String buildToken(String email, String role, String type, long expirationMs) {
         Date now = new Date();
         return Jwts.builder()
                 .subject(email)
                 .claim("role", role)
+                .claim("type", type)
                 .issuedAt(now)
                 .expiration(new Date(now.getTime() + expirationMs))
                 .signWith(key)
                 .compact();
     }
 
+    public String generateAccessToken(String email, String role) {
+        return buildToken(email, role, "access", accessExpirationMs);
+    }
+
+    public String generateRefreshToken(String email, String role) {
+        return buildToken(email, role, "refresh", refreshExpirationMs);
+    }
+
+    public String extractType(String token) {
+        return parse(token).get("type", String.class);
+    }
     public String extractEmail(String token) {
         return parse(token).getSubject();
     }

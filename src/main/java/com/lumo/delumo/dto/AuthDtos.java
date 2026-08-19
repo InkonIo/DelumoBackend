@@ -30,4 +30,6 @@ public class AuthDtos {
             @NotBlank String code,
             @NotBlank @Size(min = 6) String newPassword
     ) {}
+
+    public record RefreshRequest(@NotBlank String refreshToken) {}
 }

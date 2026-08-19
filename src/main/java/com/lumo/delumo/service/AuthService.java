@@ -109,4 +109,16 @@ public class AuthService {
         String refresh = jwtService.generateRefreshToken(user.getEmail(), user.getRole().name());
         return new AuthResponse(access, refresh);
     }
+
+    public AuthResponse refresh(String refreshToken) {
+    if (!jwtService.isValid(refreshToken) || !"refresh".equals(jwtService.extractType(refreshToken))) {
+        throw new IllegalArgumentException("Невалидный refresh token");
+    }
+
+    String email = jwtService.extractEmail(refreshToken);
+    User user = userRepository.findByEmail(email)
+            .orElseThrow(() -> new IllegalArgumentException("Пользователь не найден"));
+
+    return buildTokens(user);
+}
 }
